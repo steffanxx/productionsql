@@ -1,0 +1,24 @@
+<Window x:Class="Production.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление производством и логистикой" Width="1100" Height="650" Language="ru-RU">
+    <Grid>
+        <StackPanel x:Name="LoginPanel" Width="220" VerticalAlignment="Center">
+            <TextBlock Text="Логин"/>
+            <TextBox x:Name="LoginBox"/>
+            <TextBlock Text="Пароль"/>
+            <PasswordBox x:Name="PasswordBox"/>
+            <Button Content="Войти" Margin="0,10" IsDefault="True" Click="Login_Click"/>
+        </StackPanel>
+        <DockPanel x:Name="MainPanel" Visibility="Collapsed">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4">
+                <Button Content="Сохранить" Padding="10,2" Click="Save_Click"/>
+                <Button Content="Обновить" Padding="10,2" Margin="8,0" Click="Refresh_Click"/>
+                <Button Content="Следующий статус ▶" Padding="10,2" Click="Next_Click"/>
+                <Button Content="Закупить недостающее" Padding="10,2" Margin="8,0" Click="Buy_Click"/>
+                <TextBlock Text="Удаление: выделить строку, Delete, «Сохранить»" Margin="8,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+            <TabControl x:Name="Tabs" SelectionChanged="Tabs_SelectionChanged"/>
+        </DockPanel>
+    </Grid>
+</Window>
